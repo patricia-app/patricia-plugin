@@ -94,6 +94,8 @@ For ordinary approvals:
 - `approve_tool_always` approves once and requests a durable grant for this tool.
 - `approve_integration_always` approves once and acknowledges the integration's costs for its requester.
   Show `cost_disclosure` first. Later actions follow the person's normal approval settings.
+- `approve_channel_always` approves the memory post and requests a standing choice for the requester in that channel.
+  Show `review_body` when present.
 
 A grant choice absent from `options` refuses with `[grant_not_eligible]`.
 Ask the person for another listed choice.
