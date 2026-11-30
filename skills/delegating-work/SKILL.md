@@ -57,6 +57,7 @@ A structured block has `readable` set to `true` and contains these fields:
 | `integration` | The integration label, when available. |
 | `account_label` | The connected account the action uses, when the person can see it. |
 | `summary` | The plain-language question the approval asks. |
+| `review_body` | The saved text under review, when the card has one. |
 | `cost_disclosure` | Optional object on paid-integration cards. Its general_line and action_line explain the integration's costs. |
 | `args_digest` | The current argument digest for the decision call. |
 | `expires_at` | The decision deadline. |
@@ -74,7 +75,7 @@ A prose-only block has `readable` set to `false`. It contains only `readable`, `
 
 For a structured block, use this sequence:
 
-1. Show the person `tool_label`, `risk_tier`, `integration`, `summary`, and `expires_at`. Show both cost_disclosure lines when present.
+1. Show the person `tool_label`, `risk_tier`, `integration`, `summary`, and `expires_at`. Show both cost_disclosure lines and `review_body` when present.
 2. When `review_available` is `true`, read and show the full arguments as described below.
 3. Show the person each listed option and its `option_notes` entry when present.
 4. Offer exactly the choices in `options`.
@@ -95,7 +96,6 @@ For ordinary approvals:
 - `approve_integration_always` approves once and acknowledges the integration's costs for its requester.
   Show `cost_disclosure` first. Later actions follow the person's normal approval settings.
 - `approve_channel_always` approves the memory post and requests a standing choice for the requester in that channel.
-  Show `review_body` when present.
 
 A grant choice absent from `options` refuses with `[grant_not_eligible]`.
 Ask the person for another listed choice.

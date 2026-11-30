@@ -259,7 +259,8 @@ need one exact connected action.
 - When `get_task_status` reports `waiting_approval`, or an `approval` block on another status, read
   that `approval` block. The block uses
   `readable` set to `true` for the structured shape and `false` for the prose-only fallback. When it
-  is readable, show the person its `tool_label`, `risk_tier`, and `summary`. Before you ask,
+  is readable, show the person its `tool_label`, `risk_tier`, and `summary`. Show its `review_body` when
+  present. Before you ask,
   show the person each listed option
   and its `option_notes` entry when present. Put the listed `options` to the person and wait for the
   answer. Never choose an option for them. An option absent from `options` is not offered to the
@@ -268,7 +269,6 @@ need one exact connected action.
   requests a durable grant for this tool. Cost cards offer their requester `approve_integration_always`:
   show `cost_disclosure` first; it approves once and acknowledges costs, preserving normal approvals later.
   `approve_channel_always` approves the memory post and requests a standing choice for the requester in that channel.
-  Show `review_body` when present.
   Call `decide_approval` with their option and the block's
   `args_digest`. The tool can decide a listed pending approval from a readable `get_task_status`
   approval block. The run does not need to start with this token. An owner or admin denial for a
