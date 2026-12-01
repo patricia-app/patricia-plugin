@@ -163,8 +163,8 @@ Never change the person's choice.
 - `[already_resolved]` means another decision reached the request. Poll the task before another action.
 - `[decision_needs_patricia]` means a per-fire write whose complete arguments cannot be shown here
   can be approved only in Patricia. You can still deny it here. Send the person to `where`.
-  Offers refuse grant choices rather than approving once. Other click-only cards need their card or
-  dashboard for approval; you can deny them here.
+  A restricted memory post can be approved only by a tap on its card in the conversation.
+  Offers refuse grant choices rather than approving once.
 - `[run_actor_not_connection_owner]` means the requester cannot use the action's personal connection.
 - `[approval_context_changed]` means the request changed. Call `get_task_status` and show the new request.
 - `[approval_review_busy]` means the check before a per-fire approval is busy. Nothing was decided.

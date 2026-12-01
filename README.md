@@ -1,7 +1,7 @@
 > [!NOTE]
 > This repository is generated from `bettergroupinc/patricia-monorepo` at `plugins/patricia/`.
 > Automation syncs this public mirror.
-> Source commit: `27805244bf47ca306afe1a1526853556220924ff`.
+> Source commit: `85a1b66c0232fa9f1d164ff7bacf6d93b33a268a`.
 > Open pull requests and issues in the monorepo.
 
 # `patricia` Claude Code plugin
@@ -313,7 +313,10 @@ monorepo, and it runs on every change to this plugin.
 Use `get_settings(keys=["company_profile"])` for the company profile.
 The settings tools share the catalog and operations Patricia uses in chat.
 Chat settings changes require a click from the requesting person.
-An approval-policy change affects console runs; critical and provider-required actions retain their approval floor, and the audience and click-only floors retain theirs on any action Patricia already asks about.
+An approval-policy change affects console runs. Provider-required actions keep their approval floor.
+A Critical action keeps its card unless the person named that action or set `critical_tier` to `always_allow`.
+That setting covers built-in tools and Composio actions with a valid output contract, except credential-shaped actions, credential reveal requests and missing or unreadable evidence.
+The audience and click-only floors keep theirs on any action Patricia already asks about.
 
 Integration reads wait while another task runs for the same person.
 Poll that task with `get_task_status`, or wait for it to finish.
