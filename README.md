@@ -1,7 +1,7 @@
 > [!NOTE]
 > This repository is generated from `bettergroupinc/patricia-monorepo` at `plugins/patricia/`.
 > Automation syncs this public mirror.
-> Source commit: `788fabae766d6818acc1fe355914f27d5a09dfe7`.
+> Source commit: `27805244bf47ca306afe1a1526853556220924ff`.
 > Open pull requests and issues in the monorepo.
 
 # `patricia` Claude Code plugin
@@ -93,6 +93,20 @@ Or write this file at `~/.claude/patricia.json`:
 
 `PATRICIA_MCP_TOKEN` wins over the file. An empty `PATRICIA_MCP_TOKEN` disables the file fallback.
 This behavior is deliberate. It lets a person suspend authenticated hooks without moving the file.
+
+## Save a website login (private alpha)
+
+Use an eligible personal MCP token from the configured internal workspace. Run the intake client in a trusted terminal.
+Set `PATRICIA_MCP_TOKEN` in that terminal. Contributor note: the intake client is in the private monorepo. From a monorepo checkout, run:
+
+```bash
+python3 backend/api/scripts/vault_password_intake.py \
+  --site https://example.test --username person@example.test --password-file "$PASSWORD_FILE"
+```
+
+Omit `--password-file` to read the password from standard input. The client sends the password to Patricia over HTTPS.
+Give the agent only the short-lived reference from standard output. Use that reference once with `create_vault_login`.
+Keep the password and the password file outside the agent's context.
 
 ## Transfer workspace files
 
