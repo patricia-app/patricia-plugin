@@ -387,6 +387,7 @@ A later save still checks permissions, storage quota, and the current version.
 
 `update_file` changes one file in one call. Pass `content` to save an ordinary text file.
 For a dashboard, encode the complete UTF-8 HTML as base64 and pass it in `content_base64`.
+To change part of a dashboard, pass `edits` and `base_version` to `update_file` instead of the whole HTML. Read the dashboard with `read_file` first; `base_version` is the version it returned. Each edit replaces one `old_text`, copied exactly from that version, with `new_text`. Each `old_text` must appear exactly once. The save runs the same checks as a full save and saves nothing when it refuses.
 Pass `name` to rename a file, `folder_id` to move it into a folder, or `access` to change who can open it.
 `restricted` selects Restricted; `workspace` opens it to everyone in the workspace.
 Only the owner or a workspace admin can change it. Moving it to Restricted closes existing file links; a shared folder's link still opens the file.
