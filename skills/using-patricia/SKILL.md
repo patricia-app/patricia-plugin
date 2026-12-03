@@ -45,9 +45,9 @@ It usually names the credential, not the tool.
 
 `submit_feedback` is available only on personal MCP connections from Patricia's internal workspace.
 Use it only when the current connection lists it.
-Show the person the summary, details, tool name, and proposed fix before sharing them with the internal team.
-Send the feedback with `confirm_share=true` only after the person explicitly agrees.
-Patricia includes the workspace ID.
+Show the person the summary, details, tool name, and proposed fix.
+Tell them: "Patricia shares your name, if available, and your workspace ID with the feedback."
+Send the feedback with `confirm_share=true` only after the person explicitly agrees to share this information with the internal team.
 If Patricia cannot confirm delivery, check the channel before sending again.
 
 ## Manage saved Vault logins (private alpha)
