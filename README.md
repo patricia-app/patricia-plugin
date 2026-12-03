@@ -1,7 +1,7 @@
 > [!NOTE]
 > This repository is generated from `bettergroupinc/patricia-monorepo` at `plugins/patricia/`.
 > Automation syncs this public mirror.
-> Source commit: `6c4b1ddcb2b414abf917e39d2163602546e35a8b`.
+> Source commit: `7d5974f129ce058d0c9e46a25de1e7d58912fd27`.
 > Open pull requests and issues in the monorepo.
 
 # `patricia` Claude Code plugin
@@ -71,6 +71,21 @@ claude mcp add --transport http patricia https://api.patricia.app/v1/mcp \
 
 A `pat_mcp_` personal token names the accountable person and can write. A `pat_live_` tenant API
 key names nobody, so it reads only, and it cannot answer `list_skills` or `list_integrations`.
+
+## Use Patricia from an MCP client
+
+Connect to `https://api.patricia.app/v1/mcp` to use these tools without the Claude Code plugin. The plugin adds local guidance and hooks. Patricia checks the connected person's access to each workspace action.
+
+| Task | Tools and guidance |
+|---|---|
+| Find the right workspace | Call `whoami` before reading or writing when the connected identity is unclear. |
+| Retrieve context | Use `search_memory` for a past decision or preference. Use `search_files` with a personal credential to search indexed passages in shared files. Use `list_files` and `read_file` for your private files. |
+| Delegate a workflow | Use `list_skills` to find a managed catalog workflow. Check its connections with `list_integrations`. Name the workflow in `ask_patricia`. |
+| Read a workspace skill | Find the slug and file paths with `list_custom_skills`. Read one listed file with `read_custom_skill_file`. |
+| Save an instruction or fact | Propose the text and its scope. Confirm the person's choice before calling `remember`. See [the memory bridge](#the-memory-bridge-proposes-it-never-writes). |
+| Capture a repeatable workflow | Draft a local skill. Ask before calling `push_custom_skill`. An approved push under a new name can enable a personal install. |
+
+Use `ask_patricia` for a managed catalog workflow. The custom skill file tools serve workspace-authored files. A listed skill gives no additional access to a Figma file or another connected service. Use the connected person's approved account. Follow any approval or setup request from Patricia before continuing a sensitive write.
 
 ## Give the local hooks a personal token
 
