@@ -36,6 +36,9 @@ account through her delegated run. Follow the delegating-work skill for task sta
 6. Read `tool_result` for the tool outcome.
    A `completed` answer always has this field. Read its status, reason, output, and error fields
    before you report or retry the action.
+   A long `tool_result.output.text` can start with a `_patricia_projection` report of the records
+   it kept, or with a `…[TRUNCATED:` notice. For a read, follow it to ask for less. Do not run a
+   completed write again only to see more of its output.
    The status is `succeeded`, `failed`, `denied`, or `not_run`.
    A `succeeded` result uses `render_failed` when the provider action completed but the final answer
    render failed. The action still completed.
