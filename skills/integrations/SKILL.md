@@ -25,7 +25,9 @@ account through her delegated run. Follow the delegating-work skill for task sta
 1. Call `list_integration_tools`.
 2. Pick the exact `tool_ref` from one result.
 3. Validate the arguments against that result's `input_schema`.
-   If the schema_omitted value is `"too_large"`, `input_schema` is null. Ask Patricia through
+   When `schema_omitted` is `"response_budget"`, `input_schema` is null because the list answer had
+   no room for it. Call `list_integration_tools` with that `tool_ref` alone to get it. When
+   `schema_omitted` is `"too_large"`, the schema is over the size limit. Ask Patricia through
    `ask_patricia`, or use arguments that the integration tool documents.
 4. Call the tool that matches the result's `risk_tier`, with the exact `tool_ref` and the
    validated arguments: `read_integration_data` for a `read_only` result, `use_integration_tool`
