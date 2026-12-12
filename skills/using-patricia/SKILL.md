@@ -26,7 +26,9 @@ connected.
 ## Start by knowing who you are
 
 Call `whoami` before the first write in a session. It reports the workspace and the credential
-type. Two credentials reach this server and they are not interchangeable.
+type. For a personal token whose role may read Spaces (private alpha), it also lists up to 50 active Spaces where
+that person holds Use, with each Space's id, name, kind and level. Two credentials reach this
+server and they are not interchangeable.
 
 | Credential | Names a person | May write | Sees personal memory |
 |---|---|---|---|
