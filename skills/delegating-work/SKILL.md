@@ -25,8 +25,12 @@ Every other status is terminal.
 
 A `status` of `not_started` is terminal. The task did not start. If the result has `answered_by`, another task took the request. Poll the task in `answered_by.task_id` and do not repeat the request. Otherwise call `ask_patricia` again with the same request.
 
+`[conversation_turn_in_progress]` means the conversation already has an active task. The refusal
+names that task in `running_task_id`.
+
 The `answer` field carries Patricia's result. `answer_truncated` means the answer was cut at the
-server's bound. Ask Patricia for the rest or a shorter answer.
+server's bound. Ask Patricia for the rest or a shorter answer. An ordinary `ask_patricia` run omits
+`tool_result`.
 
 A task can close with a write that still waits for a person. `pending_effect_at_close` says so, and
 `deferred_effect_status` says what became of that write.
@@ -68,6 +72,8 @@ A structured block has `readable` set to `true` and contains these fields:
 | `approval.task_offer_manifest` | The offer's display purpose, deliverables, forecast, summary and lines, when disclosure is authorized. |
 | `review_available` | `true` routes to the explicit review call; it does not promise a complete document. |
 | `review_coordinates` | The `task_id`, `permission_request_id`, and `action_id` of that review. |
+| `asked_because` | The rule that asked. Relay it to the person. |
+| `reapproval_note` | On a replacement card. Show it and `review_body`, then ask for a new decision with the new block's `permission_request_id`, `args_digest` and options. |
 
 A prose-only block has `readable` set to `false`. It contains only `readable`, `where`, and
 `request`. Show the person the `request` text. Send the person to `where`. Do not call
@@ -81,7 +87,7 @@ For a structured block, use this sequence:
 4. Offer exactly the choices in `options`.
 5. Wait for the person to select a choice.
 6. Call `decide_approval(permission_request_id, decision, args_digest)` with the selected choice.
-7. Continue polling with `get_task_status`.
+7. Continue polling with `get_task_status` and the `task_id` alone to find the current approval.
 
 Do not add, remove, rename, or select an approval choice. Never decide on the person's behalf.
 
@@ -155,6 +161,7 @@ Never change the person's choice.
 ## Read decision refusals
 
 - `[approval_not_found]` means the approval request is not available to this connection.
+  A pending card that is not per-fire, on a task that does not wait for approval, also answers it.
 - `[approval_scope_required]` means this credential's role does not grant `runs:execute`.
 - `[not_your_decision]` means this connection cannot decide the request. Send the person to `where`.
 - `[grant_not_eligible]` means the grant choice is unavailable. Nothing was decided.
