@@ -1,20 +1,15 @@
 ---
 name: using-patricia
 description: >-
-  Use the Patricia MCP server correctly. Read this before the first Patricia tool call in a
-  session, and whenever a Patricia call is refused. Covers the memory scope decision, which read
-  tool answers which question, what a personal token may and may not do, and how to hand real work
-  over. Triggers on Patricia, patricia MCP, get_task_status, decide_approval, waiting_approval,
-  approval, remember, search_memory, list_memories, forget_memory, ask_patricia, list_conversations,
-  workspace memory, personal memory, memory scope, create_file, update_file, delete_file,
-  create_folder, share_file, publish_publicly, list_skills,
-  list_integrations, list_integration_tools, read_integration_data, use_integration_tool,
-  disconnect_integration, list_scheduled_tasks, cancel_scheduled_task, cancel_task, scheduled task, reminder,
-  get_meeting_recordings, meeting, recording, transcript,
-  disconnect_integration, share_integration, unshare_integration, share_with_team,
-  switch_on_skill, switch_off_skill, confirm_switch_on,
-  list_vault_logins, forget_vault_login, confirm_remove, saved Vault login,
-  start_onboarding_import, submit_feedback, whoami, get_settings, update_settings, pat_mcp, pat_live.
+  Use this skill when a person asks what the team decided, or asks about client preferences,
+  meeting notes or team files. Use it when the person wants to read or change data in a connected
+  app, such as Google Ads or a CRM. Use it when the person wants to hand work to Patricia, whom
+  people also call Patti. Use it also to save or forget a memory, share a file, set a reminder, or
+  change a skill or a setting. Read it before the first Patricia MCP tool call in a session, and
+  again when Patricia refuses a call. It explains which tool answers which question, how to choose
+  workspace or personal scope for a memory, and what a personal token can do. It also explains how
+  to follow work you hand over: get_task_status reports waiting_approval when a task needs
+  approval, and decide_approval sends the person's choice.
 ---
 
 # Using Patricia
