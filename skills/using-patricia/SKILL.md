@@ -47,11 +47,14 @@ Tell them: "Patricia shares your name, if available, and your workspace ID with 
 Send the feedback with `confirm_share=true` only after the person explicitly agrees to share this information with the internal team.
 If Patricia cannot confirm delivery, check the channel before sending again.
 
-## Manage saved Vault logins (private alpha)
+## Manage saved Vault logins (public beta)
 
-Use these tools only when the current connection lists them. They require a personal MCP token from the
-configured internal workspace with `tenant:read`. Builders cannot use them.
+Use these tools only when the current connection lists them. They require a personal MCP token with
+`tenant:read` access. Builders cannot use them. Keep passwords out of chat and MCP arguments.
 
+- `create_vault_login` saves a website login. Patricia must match the caller's actor to exactly one eligible membership for that person in the workspace.
+  Ask the person to enter the password through Patricia's HTTPS intake.
+  Pass the single-use reference as `secret_ref=<reference>` with the login name and the same website and username.
 - `list_vault_logins` lists your own saved website logins. It returns metadata such as the website and a
   masked account label. Usernames and passwords stay in the Vault.
 - `forget_vault_login` permanently removes one saved login. Show the person the website, masked label, and saved date.

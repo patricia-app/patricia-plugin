@@ -1,7 +1,7 @@
 > [!NOTE]
 > This repository is generated from `bettergroupinc/patricia-monorepo` at `plugins/patricia/`.
 > Automation syncs this public mirror.
-> Source commit: `c2a749190e9495eb05bc5320eb775e6cd4e6b585`.
+> Source commit: `3c92a0731a5f3085a091c10812dac2dcc9a89a8b`.
 > Open pull requests and issues in the monorepo.
 
 # `patricia` Claude Code plugin
@@ -109,10 +109,26 @@ Or write this file at `~/.claude/patricia.json`:
 `PATRICIA_MCP_TOKEN` wins over the file. An empty `PATRICIA_MCP_TOKEN` disables the file fallback.
 This behavior is deliberate. It lets a person suspend authenticated hooks without moving the file.
 
-## Save a website login (private alpha)
+## Save a website login in Vault (public beta)
 
-Use an eligible personal MCP token from the configured internal workspace. Run the intake client in a trusted terminal.
-Set `PATRICIA_MCP_TOKEN` in that terminal. Contributor note: the intake client is in the private monorepo. From a monorepo checkout, run:
+Use a personal MCP token with `tenant:read` access. Builders cannot use Vault.
+To save a login, Patricia must match your MCP actor to exactly one eligible workspace membership in your name.
+
+Keep your personal token, password, and password file out of chat, MCP arguments, logs, and the agent's context.
+
+Use a trusted local HTTPS client outside chat to submit the password:
+
+1. Set the `Authorization` header to `Bearer` followed by a space and your personal MCP token.
+2. Set `Content-Type: application/json`.
+3. Send `POST https://api.patricia.app/v1/me/vault-login-intakes` with a JSON object containing exactly three string fields: `"site"`, `"username"`, and `"password"`.
+   Use the website's HTTPS origin or host for `"site"`.
+
+Patricia returns `201 Created` with a single-use `secret_ref` in the JSON response.
+Pass `secret_ref` to `create_vault_login` within five minutes.
+Include a login name and the same website and username you used for intake.
+
+**For contributors:** The command-line intake client is available only in the private monorepo.
+Set `PATRICIA_MCP_TOKEN` in a trusted terminal. Run this command from your monorepo checkout:
 
 ```bash
 python3 backend/api/scripts/vault_password_intake.py \
@@ -120,12 +136,11 @@ python3 backend/api/scripts/vault_password_intake.py \
 ```
 
 Omit `--password-file` to read the password from standard input. The client sends the password to Patricia over HTTPS.
-Give the agent only the short-lived reference from standard output. Use that reference once with `create_vault_login`.
-Keep the password and the password file outside the agent's context.
+Give the agent only the single-use reference from standard output.
 
 ## Transfer workspace files
 
-The server exposes 39 tools. File transfers use modes on `create_file`, `update_file`, and `read_file`.
+File transfers use modes on `create_file`, `update_file`, and `read_file`.
 
 - Send `content` or `content_base64` for an inline write.
 - Declare `sha256`, `byte_size`, and `content_type` for a direct upload.
