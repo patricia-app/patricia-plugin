@@ -413,6 +413,12 @@ call. Either form reports every submitted id in `memories` with its own `status`
 so a partial result is legible. A malformed id, or a list over the bound, refuses the whole call
 before anything is forgotten, and one id that cannot be forgotten is refused rather than reported.
 
+Where memory teaching is enabled, `correct_memory` fixes a memory, `decide_memory_proposal` decides a
+proposed change, and `undo_memory_change` undoes a recorded change. Each needs a personal token and an
+`idempotency_key`. `correct_memory` takes the `memory_id` and, as `expected_revision`, the
+`memory_revision` that `list_memories` returned. To undo a supported change, pass its `command_id` to
+`undo_memory_change` and use its `command_revision` as `expected_revision`.
+
 `cancel_scheduled_task` retires one scheduled task for good: pass the id that
 `list_scheduled_tasks` returned as `task_id`. It is destructive and has no undo, so confirm the task
 with the person first. Only an owner or an admin can call it, the same rule the dashboard applies.
