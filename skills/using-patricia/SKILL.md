@@ -5,7 +5,8 @@ description: >-
   meeting notes or team files. Use it when the person wants to read or change data in a connected
   app, such as Google Ads or a CRM. Use it when the person wants to hand work to Patricia, whom
   people also call Patti. Use it also to save or forget a memory, share a file, set a reminder, or
-  change a skill or a setting. Read it before the first Patricia MCP tool call in a session, and
+  change a skill or a setting, or to check what ChatGPT or Google AI answers (AI visibility, GEO).
+  Read it before the first Patricia MCP tool call in a session, and
   again when Patricia refuses a call. It explains which tool answers which question, how to choose
   workspace or personal scope for a memory, and what a personal token can do. It also explains how
   to follow work you hand over: get_task_status reports waiting_approval when a task needs
@@ -127,6 +128,10 @@ returns `prompt_for_your_own_memory`, a ready-made prompt for exactly this case.
 - `list_skills` and `list_integrations` say what this workspace can already do. Call them before
   you tell somebody their team cannot do something.
 - `list_integration_tools` lists the exact connected actions available to this person.
+- For what ChatGPT, Gemini, Perplexity or Google AI answers about a brand, and for its AI Discoverability
+  results, use `ask_patricia`. In a workspace with the AI answer check (private alpha),
+  `list_integration_tools` with integration "dataforseo" also lists live AI answer checks that
+  `read_integration_data` runs.
 - The two integration tools are split by effect, and each refuses the other's refs.
   `read_integration_data` takes only a `read_only` `tool_ref` and changes nothing.
   `use_integration_tool` takes only a ref that can change data. Both run the action at once and
