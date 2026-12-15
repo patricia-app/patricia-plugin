@@ -32,6 +32,9 @@ The `answer` field carries Patricia's result. `answer_truncated` means the answe
 server's bound. Ask Patricia for the rest or a shorter answer. An ordinary `ask_patricia` run omits
 `tool_result`.
 
+`answer_pending` means the task ended, but its answer waits for a memory check that did not finish.
+`answer` is null. Poll the same task again in about 10 seconds, and do not repeat the request.
+
 A task can close with a write that still waits for a person. `pending_effect_at_close` says so, and
 `deferred_effect_status` says what became of that write.
 
