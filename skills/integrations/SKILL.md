@@ -67,14 +67,16 @@ account through her delegated run. Follow the delegating-work skill for task sta
    Poll `get_task_status` with the `task_id` for the result. Do not call the tool again; Patricia runs the approved action once. A call after it finishes is a new request; current approval rules decide whether it asks first.
    Follow the `next` instruction: Billit saved reviews and approvals without stored requester identity can require the same call again.
    `read_integration_data`, `use_integration_tool` and `ask_patricia` share the same daily run limits and a limit of 10 tasks waiting for approval. 10 waiting tasks block new starts; started tasks can still wait past 10.
-   Each person can run 10 `ask_patricia` tasks and one fresh direct integration call at the same time. Patricia resumes an approved direct call at once. Running tasks and a running direct call never block each other; the shared wait and daily limits apply to both.
+   Each person can run 10 `ask_patricia` tasks. Each person can start or retry up to 50 direct reads in parallel and one direct write at a time. Patricia resumes approved work on its own. Running tasks and a running direct call never block each other; the shared wait and daily limits apply to both.
+   On `[mcp_direct_read_limit_reached]`, wait for a read to finish. On `[mcp_direct_reads_busy]`, retry shortly. Both refusals set `started` to false.
    For a running task, poll `get_task_status` and wait for it to finish. Do not cancel a task to free a slot. Use `cancel_task` only when the person asks to stop that task.
-   Over the limits a call is refused with `[mcp_direct_dispatch_in_progress]`, which names the running direct call's `task_id` to poll,
+   Patricia refuses a second write with `[mcp_direct_dispatch_in_progress]`, which names the running write's `task_id` to poll.
+   Patricia refuses a new start
    with `[mcp_delegation_in_progress]`, which starts nothing, sets `started` to false, and names the count of running or waiting tasks,
    or names the task that waits for approval in the selected conversation in `waiting_task_id`,
    with `[mcp_delegation_daily_limit_reached]` until the next UTC day starts, or with
    `[mcp_delegation_admission_in_progress]` when another request for the same person is being
-   admitted. A direct call refusal can also name a direct call that waits for an approval,
+   admitted. A write refusal can also name a write that waits for an approval,
    and `status` then holds that run's status.
    That `task_id`, `status` and `approval` block belong to the blocking call: the refused call did not run,
    so send it again after that call is decided.
