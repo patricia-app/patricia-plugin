@@ -194,10 +194,12 @@ returns `prompt_for_your_own_memory`, a ready-made prompt for exactly this case.
   version you pushed. Choose **Go back to this version** if the button is available.
 - `list_custom_skills` and `read_custom_skill_file` are for editing a skill LOCALLY. They serve only
   the skills this workspace wrote, so you can pull one into `.claude/skills/<slug>/` and work on it
-  here. Every file the listing names comes back as `text`, a `scripts/` file included, so the pulled
-  folder is complete; `truncated` is `true` when one read did not hold the whole file. The listing's
-  `archetype` says what each skill is: a `skill` is a folder you can push back, and an `instructions`
-  skill is one `SKILL.md` written in the dashboard, readable here and edited there. A `SKILL.md` read
+  here. A read that returns gives the file as `text`; `truncated` is `true` when one read did not hold
+  the whole file. A skill whose `shared_with_you` is `true` is a
+  teammate's skill shared with you and is read-only: the listing leaves out its scripts, its `settings`
+  is empty and its latest version ID is null. The listing's `archetype` says what each skill is: a
+  `skill` is a folder, and an `instructions` skill is one `SKILL.md` written in the dashboard, readable
+  here and edited there. A `SKILL.md` read
   carries `settings` from the settings revision recorded on the install. `settings_hidden` counts the rows
   the settings budget cut. The running version ID identifies the bundle. The latest version ID identifies
   the newest authored version, which can be a proposal or a retired version. A difference between these IDs
