@@ -50,7 +50,9 @@ account through her delegated run. Follow the delegating-work skill for task sta
    unknown. Do not retry that action automatically. Other `failed` reasons are
    `tool_call_incomplete`, `deadline_exceeded`, `provider_error`, `auth_expired`, `rate_limit`,
    `result_too_large`, `result_unavailable`, `timeout`, `lock`, `connection_removed`,
-   `contract_changed`, `start_failed`, and `unknown`.
+   `contract_changed`, `start_failed`, `concurrent_modification`, and `unknown`.
+   `concurrent_modification` means Google Ads refused the change because another change was in progress.
+   Tell the person this attempt made no changes and they can try again.
    A `denied` result uses `policy_denied` when a gateway rule stopped the call.
    It uses `approval_denied` when a person rejected the permission request.
    A `not_run` result means dispatch did not start.
