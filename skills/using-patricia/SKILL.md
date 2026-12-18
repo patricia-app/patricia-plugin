@@ -170,7 +170,8 @@ returns `prompt_for_your_own_memory`, a ready-made prompt for exactly this case.
   for everyone by default is turned off for the whole workspace. The result's `changed` is `false` when
   the skill was already off.
 - `push_custom_skill` sends a local skill folder back. Pass the folder name and the full `SKILL.md`
-  text with its frontmatter. Write the `description:` value in double quotes, so a `#` in it stays text.
+  text with its frontmatter. Write the `description:` value in single quotes, so a `#` in it stays text.
+  Write a `'` in it as `''`.
   Pass the current edit version ID as `expected_version_id` if you know it.
   The current edit version is the active authored version, or the newest authored version if none is active.
   The push refuses if the current edit version differs. After a version conflict, check the current edit version
