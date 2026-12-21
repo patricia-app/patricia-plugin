@@ -136,8 +136,12 @@ returns `prompt_for_your_own_memory`, a ready-made prompt for exactly this case.
   `read_integration_data` takes only a `read_only` `tool_ref` and changes nothing.
   `use_integration_tool` takes only a ref that can change data. An ungated call runs at once and
   answers with `tool_result`. `use_integration_tool` can offer an optional native approval form in
-  supported clients. If a call needs approval and has a field outside Patricia's stored schema,
-  Patricia refuses the call without a card.
+  supported clients.
+  When approval is required for unlisted MCP fields, the card shows the action and full input for one call.
+  If that input is unsafe to show, Patricia refuses before creating a card.
+  This includes nested values, credentials, fields marked secret by the schema and unsafe text.
+  If the card does not fit here, check the dashboard.
+  If the saved review is missing or damaged, deny the call or make a new request.
   If the response says `waiting_approval` with an `approval` block, show it to the person.
   Call `decide_approval` here with the person's choice and digest.
   In `tool_result.argument_notice`, follow Patricia's fixed `instruction`. The server may have
