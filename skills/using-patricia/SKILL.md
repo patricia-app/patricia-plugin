@@ -160,7 +160,10 @@ returns `prompt_for_your_own_memory`, a ready-made prompt for exactly this case.
   report of what an earlier attempt did. Do not advise manual grant revocation when either field is
   `true`. For `upstream` set to `unsupported` with `dispose_only` true, say "The saved connection was removed."
   Otherwise, `unsupported` means no grant revoke was confirmed. If both fields are false, the person
-  may want to check the app's own settings.
+  may want to check the app's own settings. `grant_kept_in_use` means another connection uses the
+  access, so Patricia kept it. `broker_record_removed` and `broker_record_absent` report cleanup at the
+  connection service, not a revoke by the app. `no_provider_endpoint` means the app offers no revoke
+  for Patricia to call. `failed` means the cleanup stopped without a confirmed revoke.
 - `share_integration` lets the whole company use a personal integration account. Only the person
   who connected the account can share it, and the person needs account-edit authority, which owners
   and admins hold. It needs `share_with_team` set to `true` because it widens who can act through a

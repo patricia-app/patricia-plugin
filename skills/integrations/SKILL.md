@@ -194,7 +194,9 @@ person's direction.
   use the same provider grant.
 - `dispose_only` is a stored instruction to preserve the grant. It does not report what an earlier
   attempt did.
-- `upstream` is one of `revoked`, `unsupported`, `pending`, or `adapter_error`.
+- `upstream` values include `revoked`, `unsupported`, `pending`, `adapter_error`, `broker_record_removed`,
+  `broker_record_absent`, `grant_kept_in_use`, `no_provider_endpoint` and `failed`. Treat any value other
+  than `revoked` as cleanup that was not confirmed.
 - `upstream_confirmed` is true only when `upstream` is `revoked`.
 - `note` appears only when there is something the person must know.
 
@@ -202,10 +204,19 @@ Do not advise manual grant revocation when `dispose_only` or `grant_shared_with_
 Tell the person what the `upstream` value means:
 
 - For `revoked`, say that the provider confirmed the revoke.
+- For `grant_kept_in_use`, say that another connection uses this access, so Patricia kept it. Do not advise
+  manual revocation, and do not say where the other connection is.
 - For `unsupported` with `dispose_only` true, say "The saved connection was removed."
 - Otherwise, for `unsupported`, say that no grant revoke was confirmed. If `grant_shared_with_another_connection`
   is true, explain that another connection may still use the grant. If both fields are false,
   suggest checking the app's own settings.
+- For `broker_record_removed`, say that the connection service removed its saved connection and that
+  the app did not confirm a revoke. For `broker_record_absent`, say that the connection service no
+  longer has this saved connection and that the app did not confirm a revoke.
+- For `no_provider_endpoint`, say that Patricia cannot revoke access directly with this app. If both
+  fields are false, the person can remove Patricia in the app's connected apps.
+- For `failed`, say that Patricia could not complete the access cleanup and that automatic retries
+  have stopped. Do not say that access ended.
 - For `pending`, say that cleanup is unconfirmed and may be retried.
 - For `adapter_error`, say that Patricia could not confirm cleanup.
 
