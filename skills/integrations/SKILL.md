@@ -194,8 +194,6 @@ person's direction.
   use the same provider grant.
 - `dispose_only` is a stored instruction to preserve the grant. It does not report what an earlier
   attempt did.
-- `grant_share_unknown` is true when Patricia did not check whether another connection uses the same
-  provider grant.
 - `upstream` values include `revoked`, `unsupported`, `pending`, `adapter_error`, `broker_record_removed`,
   `broker_record_absent`, `grant_kept_in_use`, `no_provider_endpoint` and `failed`. Treat any value other
   than `revoked` as cleanup that was not confirmed.

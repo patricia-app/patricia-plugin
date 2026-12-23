@@ -157,8 +157,8 @@ returns `prompt_for_your_own_memory`, a ready-made prompt for exactly this case.
   account. Only `upstream_confirmed` set to `true` means the provider confirmed the revoke. The
   result's `grant_shared_with_another_connection` value is `true` when another live connection of
   the same app may use the same provider grant. `dispose_only` is a stored instruction to preserve the grant, not a
-  report of what an earlier attempt did. `grant_share_unknown` is `true` when Patricia did not check
-  for such a connection. Do not advise manual grant revocation when any of these fields is `true`. For `upstream` set to `unsupported`, `broker_record_removed` or `broker_record_absent` with `dispose_only` true, say "The saved connection was removed."
+  report of what an earlier attempt did. Do not advise manual grant revocation when `dispose_only`,
+  `grant_shared_with_another_connection` or `grant_share_unknown` is `true`. For `upstream` set to `unsupported`, `broker_record_removed` or `broker_record_absent` with `dispose_only` true, say "The saved connection was removed."
   Otherwise, `unsupported` means no grant revoke was confirmed. If all three fields are false, the
   person may want to check the app's own settings. `grant_kept_in_use` means another connection uses the
   access, so Patricia kept it. `broker_record_removed` and `broker_record_absent` report cleanup at the
