@@ -75,7 +75,7 @@ A structured block has `readable` set to `true` and contains these fields:
 | `summary` | The plain-language question the approval asks. |
 | `review_body` | The saved text under review, when the card has one. |
 | `cost_disclosure` | Optional object on paid-integration cards. Its general_line and action_line explain the integration's costs. |
-| `args_digest` | The current argument digest for the decision call. |
+| `args_digest` | The current argument digest for the decision call. If the block withholds details, this is an opaque denial token. Use it only to deny. |
 | `expires_at` | The decision deadline. |
 | `where` | The Patricia location for a manual decision. |
 | `options` | The decisions this connection may offer. |
