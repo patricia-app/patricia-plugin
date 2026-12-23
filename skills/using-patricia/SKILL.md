@@ -268,7 +268,7 @@ Patricia manages. Use op ask to ask again. On a card for one of Patricia's own t
 `always_allow_grants`.
 
 An approval-policy change affects this person's Patricia chat and console runs.
-Provider-required actions keep their approval floor. A Critical action keeps its card unless the person set `critical_tier` to `always_allow` (built-in tools, and Composio actions with a valid output contract; credential-shaped actions, actions that request credential reveal, and actions with missing or unreadable evidence still ask) or named that action. An action whose name matches the audience rule, or that needs a direct click, keeps its floor on any action Patricia already asks about.
+Provider-required actions keep their approval floor. A Critical action keeps its card unless the person set `critical_tier` to `always_allow` (Critical actions in built-in apps and in other connected apps; actions Patricia identifies as handling passwords or keys, actions that ask to reveal them, and actions that don't tell Patricia what they return, such as actions from custom tools, still ask) or named that action. An action whose name matches the audience rule, or that needs a direct click, keeps its floor on any action Patricia already asks about.
 Standing grants and overrides retain their execution identity.
 A settings change through Patricia chat needs a click from the requesting person.
 

@@ -1,7 +1,7 @@
 > [!NOTE]
 > This repository is generated from `bettergroupinc/patricia-monorepo` at `plugins/patricia/`.
 > Automation syncs this public mirror.
-> Source commit: `a505d40100e04307daa0bfbac1382d751e127fce`.
+> Source commit: `bc0aad42d69ab7688d27d6569a11858bcb60e210`.
 > Open pull requests and issues in the monorepo.
 
 # `patricia` Claude Code plugin
@@ -345,7 +345,7 @@ The settings tools share the catalog and operations Patricia uses in chat.
 Chat settings changes require a click from the requesting person.
 An approval-policy change affects console runs. Provider-required actions keep their approval floor.
 A Critical action keeps its card unless the person named that action or set `critical_tier` to `always_allow`.
-That setting covers built-in tools and Composio actions with a valid output contract, except credential-shaped actions, credential reveal requests and missing or unreadable evidence.
+That setting covers Critical actions in built-in apps and in other connected apps. It keeps the card for actions Patricia identifies as handling passwords or keys, or that ask to reveal them, and for actions that don't tell Patricia what they return, such as actions from custom tools.
 The audience and click-only floors keep theirs on any action Patricia already asks about.
 
 Integration reads wait while another task runs for the same person.
