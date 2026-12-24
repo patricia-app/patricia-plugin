@@ -85,6 +85,7 @@ A structured block has `readable` set to `true` and contains these fields:
 | `review_available` | `true` routes to the explicit review call; it does not promise a complete document. |
 | `review_coordinates` | The `task_id`, `permission_request_id`, and `action_id` of that review. |
 | `asked_because` | The rule that asked. Relay it to the person. |
+| `waiting_actions` | How many actions wait. Only the requester sees the kinds of the other actions. Absent when no other action waits. |
 | `reapproval_note` | On a replacement card. Show it and `review_body`, then ask for a new decision with the new block's `permission_request_id`, `args_digest` and options. |
 
 A prose-only block has `readable` set to `false`. It contains only `readable`, `where`, and
@@ -93,7 +94,7 @@ A prose-only block has `readable` set to `false`. It contains only `readable`, `
 
 For a structured block, use this sequence:
 
-1. Show the person `tool_label`, `risk_tier`, `integration`, `summary`, and `expires_at`. Show both cost_disclosure lines and `review_body` when present.
+1. Show the person `tool_label`, `risk_tier`, `integration`, `summary`, and `expires_at`. Show both cost_disclosure lines, `review_body` and `waiting_actions` when present.
 2. When `review_available` is `true`, read and show the full arguments as described below.
 3. Show the person each listed option and its `option_notes` entry when present.
 4. Offer exactly the choices in `options`.

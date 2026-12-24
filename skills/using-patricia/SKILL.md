@@ -294,10 +294,9 @@ need one exact connected action.
 - When `get_task_status` reports `waiting_approval`, or an `approval` block on another status, read
   that `approval` block. The block uses
   `readable` set to `true` for the structured shape and `false` for the prose-only fallback. When it
-  is readable, show the person its `tool_label`, `risk_tier`, and `summary`. Show its `review_body` when
-  present. Before you ask,
-  show the person each listed option
-  and its `option_notes` entry when present. Unless the person already told you how to decide this
+  is readable, show the person its `tool_label`, `risk_tier`, and `summary`. Show `review_body` and
+  `waiting_actions` when present. Before you ask, show the person each listed option and its
+  `option_notes` entry when present. Unless the person already told you how to decide this
   kind of approval, put the listed `options` to the person and wait for the answer. Your
   `decide_approval` call is the person's own decision. When you ask, tell the person that Patricia can
   approve automatically: this kind of action, this whole integration, or all of their reads, writes or
