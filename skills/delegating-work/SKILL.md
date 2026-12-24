@@ -52,6 +52,8 @@ A task can close with a write that still waits for a person. `pending_effect_at_
 Call `get_task_status` without `task_id` to list the pending approvals this person may read. The
 result has `approvals`, `total`, `limit`, and `offset`. Each item has `task_id`, `run_id`, `status`,
 and an `approval` block. The newest card comes first. Use `offset` for the next page.
+Before the person decides a listed approval, read it with `get_task_status`, its `task_id` and its
+`permission_request_id`: that read can include `review_body` text that the list leaves out.
 
 The list is not a census of approval work. An approved direct integration call that waits for its
 retry is not pending, so the list leaves it out. `get_task_status` on its task returns `next`.

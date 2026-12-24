@@ -285,6 +285,8 @@ need one exact connected action.
 - Call `get_task_status` without `task_id` to list the pending approvals this person may read. The
   list contains pending cards. Approved direct calls run through the worker and leave this list. A per-fire card for a scheduled write can stay pending while its task runs or after it
   ended. A true `review_available` routes to a review call with `task_id` and `permission_request_id`.
+  Before the person decides a listed approval, read it with `get_task_status`, its `task_id` and its
+  `permission_request_id`: that read can include `review_body` text that the list leaves out.
   If `approval.review` is absent, use the answer's current `options`, `option_notes`, and `where`.
   Otherwise show the full arguments before the person chooses, and pass the `document_id` as
   `expected_document_id` for each later slice. Retry `[task_status_unavailable]` and
