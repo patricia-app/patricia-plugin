@@ -86,7 +86,6 @@ account through her delegated run. Follow the delegating-work skill for task sta
    Patricia refuses a second write with `[mcp_direct_dispatch_in_progress]`, which names the running write's `task_id` to poll.
    Patricia refuses a new start
    with `[mcp_delegation_in_progress]`, which starts nothing, sets `started` to false, and names the count of running or waiting tasks,
-   or names the task that waits for approval in the selected conversation in `waiting_task_id`,
    with `[mcp_delegation_daily_limit_reached]` until the next UTC day starts, or with
    `[mcp_delegation_admission_in_progress]` when another request for the same person is being
    admitted. A write refusal can also name a write that waits for an approval,
