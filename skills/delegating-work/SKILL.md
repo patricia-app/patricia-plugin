@@ -87,7 +87,7 @@ A structured block has `readable` set to `true` and contains these fields:
 | `review_available` | `true` routes to the explicit review call; it does not promise a complete document. |
 | `review_coordinates` | The `task_id`, `permission_request_id`, and `action_id` of that review. |
 | `asked_because` | The rule that asked. Relay it to the person. |
-| `waiting_actions` | How many actions wait. Only the requester sees the kinds of the other actions. Absent when no other action waits. |
+| `waiting_actions` | How many actions wait. Only the requester sees the kinds of the other actions. Absent on a task offer, when no other action waits, when this connection cannot decide the card, or when its review is hidden or unavailable. |
 | `reapproval_note` | On a replacement card. Show it and `review_body`, then ask for a new decision with the new block's `permission_request_id`, `args_digest` and options. |
 
 A prose-only block has `readable` set to `false`. It contains only `readable`, `where`, and
