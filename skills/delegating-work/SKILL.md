@@ -85,7 +85,7 @@ A structured block has `readable` set to `true` and contains these fields:
 | `approval_kind` | `per_fire` for a scheduled write, `approval_kind="task_offer"` for pre-approval of task steps, or `ordinary`. |
 | `approval.task_offer_manifest` | The offer's display purpose, deliverables, forecast, summary and lines, when disclosure is authorized. |
 | `review_available` | `true` routes to the explicit review call; it does not promise a complete document. |
-| `review_coordinates` | The `task_id`, `permission_request_id`, and `action_id` of that review. |
+| `review_coordinates` | The `task_id` and `permission_request_id` of that review, and the `action_id` of a scheduled write. |
 | `asked_because` | The rule that asked. Relay it to the person. |
 | `waiting_actions` | How many actions wait. Only the requester sees the kinds of the other actions. Absent on a task offer, when no other action waits, when this connection cannot decide the card, or when its review is hidden or unavailable. |
 | `reapproval_note` | On a replacement card. Show it and `review_body`, then ask for a new decision with the new block's `permission_request_id`, `args_digest` and options. |
@@ -138,16 +138,20 @@ The decision result contains these fields:
 A pending per-fire card can still be denied after `expires_at`, until Patricia expires it. Approving
 it after that time answers `[approval_expired]`.
 
-## Read the full arguments of a scheduled write
+## Read the full arguments of a call
 
-A plain poll and the pending list carry no `review`. When `review_available` is `true`:
+A pending scheduled write can have a full review. So can another card that left out values of the
+call, such as the lines of a long invoice. A plain poll and the pending list carry no `review`. When
+`review_available` is `true`:
 
-1. Call `get_task_status` with the `task_id` and `permission_request_id` from `review_coordinates`.
+1. Call `get_task_status` with the `task_id` and `permission_request_id` from `review_coordinates`, and
+   with `limit` 25. When an answer is too long to read whole, use `limit` 10.
 2. If `approval.review` is absent, use this answer's current `options`, `option_notes`, and `where`.
    Otherwise read its `details`, with `label`, `text`, `part`, and `parts`.
    It also has `total`, `limit`, `offset`, `truncated`, `args_digest`, and `document_id`.
-3. While `truncated` is `true`, call again with the next `offset` and with `expected_document_id` set
-   to the `document_id` you hold.
+3. While `truncated` is `true`, call again. Set `offset` to the number of entries you hold, and
+   `expected_document_id` to the `document_id` you hold. If a later answer has no `review`, drop the
+   entries you hold and start again at offset 0.
 4. Show the person every entry before you offer the options.
 
 `[approval_context_changed]` means the document changed. Start again at offset 0 and show the new

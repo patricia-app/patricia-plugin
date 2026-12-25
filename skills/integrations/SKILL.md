@@ -70,6 +70,8 @@ account through her delegated run. Follow the delegating-work skill for task sta
    If the saved review is missing or damaged, deny the call or make a new request. `use_integration_tool` can show an optional native
    approval form when the client supports it.
    If the response says `waiting_approval` with an `approval` block, show it to the person.
+   When `review_available` is `true`, the block leaves out values of the call. Read them before the person
+   decides, as the delegating-work skill describes under "Read the full arguments of a call".
    Call `decide_approval` here with their choice and digest. The client never chooses for them.
    An `accepted` answer queues the selected `decision` for `task_id`; it does not confirm execution.
    Follow `next`, then poll that task. Cancel keeps an open approval waiting.
