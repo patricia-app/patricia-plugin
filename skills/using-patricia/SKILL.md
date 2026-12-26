@@ -263,7 +263,11 @@ and confirm true. It covers every current non-Critical action on that connection
 action, also pass `actions` with its `tool_ref` and `risk_tier` from `list_integration_tools` as
 `seen_risk_tier`. Tell the person that naming an action clears their Ask or Never allow for it, and that
 naming a Critical action removes its Critical card in chat and console runs, except on a connection
-Patricia manages. Use op ask to ask again. On a card for one of Patricia's own tools, choose
+Patricia manages. Use op ask to ask again. Use op `always_ask` or `never_allow` to save that choice for the
+named actions, and op `remove` to take the saved choice of a named action and each Always allow for it away.
+These three count in every place where the person uses Patricia. Read `saved_choices` in the `approvals` group first. When an action has
+a choice, tell the person the action and that choice before they confirm. `always_ask` and `never_allow` end
+each Always allow for the action. On a card for one of Patricia's own tools, choose
 `approve_tool_always` when the card lists it. The `approvals` read counts these grants in
 `always_allow_grants`.
 
