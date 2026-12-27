@@ -1,7 +1,7 @@
 > [!NOTE]
 > This repository is generated from `bettergroupinc/patricia-monorepo` at `plugins/patricia/`.
 > Automation syncs this public mirror.
-> Source commit: `3a223aec168a1b8748a483a636ec6efe3ff2680e`.
+> Source commit: `de58b10679c1fe61073c18fce1dde2093be1c784`.
 > Open pull requests and issues in the monorepo.
 
 # `patricia` Claude Code plugin
@@ -111,7 +111,7 @@ This behavior is deliberate. It lets a person suspend authenticated hooks withou
 
 ## Save a website login in Vault (public beta)
 
-Use a personal MCP token with `tenant:read` access. Builders cannot use Vault.
+Use a personal MCP token with `tenant:read` access.
 To save a login, Patricia must match your MCP actor to exactly one eligible workspace membership in your name.
 
 Keep your personal token, password, and password file out of chat, MCP arguments, logs, and the agent's context.

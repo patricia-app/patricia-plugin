@@ -51,7 +51,7 @@ If Patricia cannot confirm delivery, check the channel before sending again.
 ## Manage saved Vault logins (public beta)
 
 Use these tools only when the current connection lists them. They require a personal MCP token with
-`tenant:read` access. Builders cannot use them. Keep passwords out of chat and MCP arguments.
+`tenant:read` access. Keep passwords out of chat and MCP arguments.
 
 - `create_vault_login` saves a website login. Patricia must match the caller's actor to exactly one eligible membership for that person in the workspace.
   Ask the person to enter the password through Patricia's HTTPS intake.
