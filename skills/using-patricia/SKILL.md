@@ -184,9 +184,13 @@ returns `prompt_for_your_own_memory`, a ready-made prompt for exactly this case.
 - `push_custom_skill` sends a local skill folder back. Pass the folder name and the full `SKILL.md`
   text with its frontmatter. Write the `description:` value in single quotes, so a `#` in it stays text.
   Write a `'` in it as `''`.
-  Pass the current edit version ID as `expected_version_id` if you know it.
-  The current edit version is the active authored version, or the newest authored version if none is active.
-  The push refuses if the current edit version differs. After a version conflict, check the current edit version
+  For edits, use the file list at `skill.edit_files` when present, otherwise `skill.files`.
+  Read each file with `read_custom_skill_file` and `for_edit=true`. Check that each file is complete
+  and that `file.edit_version_id` matches `skill.edit_version_id` from `list_custom_skills`.
+  Pass that ID as `expected_version_id`. It identifies the active version, or the newest if none is active.
+  If any ID differs or the push reports a conflict, list again and pull all files again.
+  Reconcile your edits with the complete folder before retrying.
+  If the list has no such skill, or no `skill.edit_version_id` for it, check the current edit version
   in the skill's Versions tab. Reconcile your edits with that version before retrying with its ID.
   Anyone who can create skills can push. Outside `scripts/`, files ending .md, .txt, .csv, .json or .yaml are text.
   Everything else counts as a script. An owner or admin can approve a version with a script by
@@ -215,9 +219,9 @@ returns `prompt_for_your_own_memory`, a ready-made prompt for exactly this case.
   is empty and its latest version ID is null. A shared skill you turned off for yourself on the Skills
   page is not listed until you turn it back on. The listing's `archetype` says what each skill is: a
   `skill` is a folder, and an `instructions` skill is one `SKILL.md` written in the dashboard, readable
-  here and edited there. A `SKILL.md` read
-  carries `settings` from the settings revision recorded on the install. `settings_hidden` counts the rows
-  the settings budget cut. The running version ID identifies the bundle. The latest version ID identifies
+  here and edited there. Default reads serve the running version. Only its `SKILL.md` can carry
+  `settings` from the install. Other versions return empty settings. `settings_hidden` counts the rows
+  the settings budget cut. The latest version ID identifies
   the newest authored version, which can be a proposal or a retired version. A difference between these IDs
   describes version history and gives no approval or retry authority. Patricia's own
   catalog is not among them: a slug she ships answers exactly as an unknown one
