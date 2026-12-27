@@ -202,10 +202,11 @@ returns `prompt_for_your_own_memory`, a ready-made prompt for exactly this case.
   `next_step_code` names the act needed before Patricia runs this version for you. `next_step`
   explains that act. The codes are `approve` (the version waits on an owner or admin), `enable`
   (the skill needs an install), `share` (the install has a different audience), `update` (the
-  install pins a different version) and `switch_on` (the install is off). Both fields are null
-  when Patricia can use the pushed version for you. For your own personal install, open the skill's
-  Versions tab if your credential lacks permission to update the install through MCP. Select the
-  version you pushed. Choose **Go back to this version** if the button is available.
+  install pins a different version, or the files match a replaced version) and `switch_on` (the
+  install is off). Both fields are null when Patricia can use the pushed version for you.
+  `team_sharing` then says how to share your personal install with the whole team. It is null in
+  every other case. For your own personal install, open the skill's Versions tab if your credential
+  lacks permission to update the install through MCP. Select the version you pushed. Choose **Go back to this version** if the button is available.
 - `list_custom_skills` and `read_custom_skill_file` are for editing a skill LOCALLY. They serve only
   the skills this workspace wrote, so you can pull one into `.claude/skills/<slug>/` and work on it
   here. A read that returns gives the file as `text`; `truncated` is `true` when one read did not hold
