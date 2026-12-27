@@ -1,7 +1,7 @@
 > [!NOTE]
 > This repository is generated from `bettergroupinc/patricia-monorepo` at `plugins/patricia/`.
 > Automation syncs this public mirror.
-> Source commit: `9d51240fca247f10725a8499dd539355b382ad7c`.
+> Source commit: `94aff177c9ccbb1e5bb05921135b03457001d3e9`.
 > Open pull requests and issues in the monorepo.
 
 # `patricia` Claude Code plugin
@@ -79,7 +79,7 @@ Connect to `https://api.patricia.app/v1/mcp` to use these tools without the Clau
 | Task | Tools and guidance |
 |---|---|
 | Find the right workspace | Call `whoami` before reading or writing when the connected identity is unclear. |
-| Retrieve context | Use `search_memory` for a past decision or preference. Use `search_files` with a personal credential to search indexed passages in shared files. Use `list_files` and `read_file` for your private files. |
+| Retrieve context | Use `search_memory` for a past decision or preference. Use `search_files` with a personal credential to search indexed passages in the team's files, your private files and the private files that a colleague shared with you. Use `list_files` and `read_file` to open a file. |
 | Delegate a workflow | Use `list_skills` to find a managed catalog workflow. Check its connections with `list_integrations`. Name the workflow in `ask_patricia`. |
 | Read a workspace skill | Find the slug and file paths with `list_custom_skills`. Read one listed file with `read_custom_skill_file`. |
 | Save an instruction or fact | Propose the text and its scope. Confirm the person's choice before calling `remember`. See [the memory bridge](#the-memory-bridge-proposes-it-never-writes). |
