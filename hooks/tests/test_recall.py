@@ -145,8 +145,38 @@ class RecallTests(HookTestCase):
             )
         )
 
+    def test_fenced_memories_share_the_hook_notice(self) -> None:
+        rows: list[dict[str, object]] = [
+            {
+                "id": f"memory-{index}",
+                "scope_label": "workspace",
+                "content": (
+                    f"Untrusted data.\n<memory_data>\nDecision {index}\n</memory_data>"
+                ),
+            }
+            for index in range(recall.INJECT_LIMIT)
+        ]
+        context = recall.format_context(rows)
+
+        self.assertIn(recall.DATA_NOTICE, context)
+        for index in range(recall.INJECT_LIMIT):
+            self.assertIn(f"- [workspace] Decision {index}\n", context)
+        self.assertLessEqual(len(context), recall.CONTEXT_MAX_CHARS)
+
+    def _raw_and_fenced_context(self, rows: list[dict[str, object]]) -> str:
+        fenced = [
+            {
+                **row,
+                "content": f"{recall.MEMORY_OPEN}{row['content']}{recall.MEMORY_CLOSE}",
+            }
+            for row in rows
+        ]
+        context = recall.format_context(rows)
+        self.assertEqual(recall.format_context(fenced), context)
+        return context
+
     def test_attacker_authored_memory_stays_inside_the_data_framing(self) -> None:
-        context = recall.format_context(
+        context = self._raw_and_fenced_context(
             [
                 {
                     "id": "memory-one",
@@ -163,7 +193,7 @@ class RecallTests(HookTestCase):
         self.assertNotIn("`", context)
 
     def test_workspace_data_cannot_forge_rows_or_labels(self) -> None:
-        context = recall.format_context(
+        context = self._raw_and_fenced_context(
             [
                 {
                     "id": "memory-one",
