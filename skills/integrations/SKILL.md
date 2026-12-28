@@ -199,6 +199,8 @@ person's direction.
   `broker_record_absent`, `grant_kept_in_use`, `no_provider_endpoint` and `failed`. Treat any value other
   than `revoked` as cleanup that was not confirmed.
 - `upstream_confirmed` is true only when `upstream` is `revoked`.
+- `remove_access_steps` is null, or it says where the person removes the access in the app. When it is set,
+  give it in place of the general settings advice.
 - `note` appears only when there is something the person must know.
 
 Do not advise manual grant revocation when `dispose_only`, `grant_shared_with_another_connection` or
