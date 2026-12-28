@@ -206,10 +206,10 @@ returns `prompt_for_your_own_memory`, a ready-made prompt for exactly this case.
   the new version needs all its required settings. A push to an existing skill without an install
   saves a version only. `installed` says whether you can see the install.
   `next_step_code` names the act needed before Patricia runs this version for you. `next_step`
-  explains that act. The codes are `approve` (the version waits on an owner or admin), `enable`
-  (the skill needs an install), `share` (the install has a different audience), `update` (the
-  install pins a different version, or the files match a replaced version) and `switch_on` (the
-  install is off). Both fields are null when Patricia can use the pushed version for you.
+  explains that act. The codes are `approve` (the version waits on an owner or admin, or a newer
+  version exists and `next_step` names a new push), `enable` (the skill needs an install), `share`
+  (the install has a different audience), `update` (the install pins a different version, or the
+  files match a replaced version) and `switch_on` (the install is off). Both fields are null when Patricia can use the pushed version for you.
   `team_sharing` then says how to share your personal install with the whole team. It is null in
   every other case. For your own personal install, open the skill's Versions tab if your credential
   lacks permission to update the install through MCP. Select the version you pushed. Choose **Go back to this version** if the button is available.
