@@ -236,7 +236,9 @@ returns `prompt_for_your_own_memory`, a ready-made prompt for exactly this case.
 - `list_scheduled_tasks` lists the live reminders and scheduled agent tasks this person created,
   soonest next run first, with `total` so you can size the page. An owner or an admin can pass
   `scope` set to "team" to see every task in the workspace; a member who asks for the team view is
-  refused, so call again with "mine". An automation that runs on an approved standing authority is
+  refused, so call again with "mine". The answer also names the one-time tasks of the last 7 days that
+  are no longer scheduled, at most 10, each with its state: read it when the person
+  asks whether a reminder ran. An automation that runs on an approved standing authority is
   not a task and is not listed: call `ask_patricia` to see or stop one.
 - `get_meeting_recordings` answers what was said in a meeting Patricia recorded, from the
   recordings this person can see in the dashboard. Without a recording id it lists recordings,
