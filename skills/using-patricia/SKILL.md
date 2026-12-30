@@ -396,6 +396,8 @@ fi
 printf 'Complete with upload_id %s before its expiry.\n' "$upload_id"
 ```
 
+If your network blocks the address, read `if_unreachable` in the declaration result. A PUT that only timed out is safe to send again.
+
 412 means bytes already landed at this key. Call complete with upload_id before its expiry.
 After 412, `[invalid_arguments]` at completion is terminal: send the content inline or ask the owner to share; do not redeclare.
 
