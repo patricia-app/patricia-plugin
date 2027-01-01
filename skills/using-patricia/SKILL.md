@@ -281,7 +281,7 @@ each Always allow for the action. On a card for one of Patricia's own tools, cho
 `always_allow_grants`.
 
 An approval-policy change affects this person's Patricia chat and console runs.
-Provider-required actions keep their approval floor. A Critical action keeps its card unless the person set `critical_tier` to `always_allow` (Critical actions in built-in apps and in other connected apps; actions Patricia identifies as handling passwords or keys, actions that ask to reveal them, and actions that don't tell Patricia what they return, such as actions from custom tools, still ask) or named that action. An action whose name matches the audience rule, or that needs a direct click, keeps its floor on any action Patricia already asks about.
+Provider-required actions keep their approval floor. A Critical action keeps its card unless the person set `critical_tier` to `always_allow` (Critical actions in built-in apps and in other connected apps; actions Patricia identifies as handling passwords or keys, actions that ask to reveal them, and actions that don't tell Patricia what they return, such as actions from custom tools, still ask) or named that action.
 Standing grants and overrides retain their execution identity.
 A settings change through Patricia chat needs a click from the requesting person.
 
@@ -316,8 +316,7 @@ need one exact connected action.
   `decide_approval` call is the person's own decision. When you ask, tell the person that Patricia can
   approve automatically: this kind of action, this whole integration, or all of their reads, writes or
   critical actions. They only need to ask you. An option absent from `options` is not offered to the
-  person; `option_notes` says why. `approve_run` is an approve-once action that also requests a grant
-  for eligible calls during this run. `approve_tool_always` is an approve-once action that also
+  person; `option_notes` says why. `approve_tool_always` is an approve-once action that also
   requests a durable grant for this tool. For a money approval, show `cost_disclosure` first.
   The person can approve the displayed amount for this call or deny the call.
   `approve_channel_always` approves the memory post and requests a standing choice for the requester in that channel.
@@ -327,8 +326,7 @@ need one exact connected action.
   card that MCP cannot read stays in the dashboard because MCP cannot supply its digest. Treat
   `grant_eligible` as a
   provisional pre-read, never a receipt. The worker re-checks eligibility for a durable (tool)
-  grant. A run grant is bounded by this pre-read plus the runtime gate that re-runs the floor and
-  allowlist on every call. A grant choice absent from `options` refuses with `[grant_not_eligible]`.
+  grant. A grant choice absent from `options` refuses with `[grant_not_eligible]`.
   Ask the person for another listed choice. For ordinary approvals, choose `approve` to approve the current call once.
   For `approval_kind="task_offer"`, show the returned `approval.task_offer_manifest` purpose, deliverables and lines
   when present. Show the exclusions and listed options before asking the person.

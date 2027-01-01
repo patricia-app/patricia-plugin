@@ -110,7 +110,6 @@ For ordinary approvals:
 
 - `approve` approves the current call. Show `cost_disclosure` first when the card includes a charge.
 - `deny` rejects the current call.
-- `approve_run` approves once and requests a grant for eligible calls during this run.
 - `approve_tool_always` approves once and requests a durable grant for this tool.
 - `approve_channel_always` approves the memory post and requests a standing choice for the requester in that channel.
 
@@ -129,7 +128,7 @@ The per-fire resend policy below does not apply to offers.
 The decision result contains these fields:
 
 - `accepted` says that the asynchronous decision was accepted for processing. It is not the outcome.
-- `grant_requested` identifies a run grant, a tool grant, a memory channel choice, or no grant.
+- `grant_requested` identifies a tool grant, a memory channel choice, or no grant.
 - `grant_eligible` says whether the grant will be requested on the worker. It is never a grant receipt.
 - `grant_note` explains the grant result.
 
