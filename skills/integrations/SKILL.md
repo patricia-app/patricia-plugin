@@ -216,9 +216,8 @@ Tell the person what the `upstream` value means:
   is true, explain that another connection may still use the grant. If `dispose_only`,
   `grant_shared_with_another_connection` and `grant_share_unknown` are all false, suggest checking the
   app's own settings.
-- Otherwise, for `broker_record_removed`, say that the connection service removed its saved connection and that
-  the app did not confirm a revoke. For `broker_record_absent`, say that the connection service no
-  longer has this saved connection and that the app did not confirm a revoke.
+- Otherwise, report that the connection service removed its saved connection (`broker_record_removed`)
+  or no longer has it (`broker_record_absent`), then give `remove_access_steps` when set.
 - For `no_provider_endpoint`, say that Patricia cannot revoke access directly with this app. If
   `dispose_only`, `grant_shared_with_another_connection` and `grant_share_unknown` are all false, the
   person can remove Patricia in the app's connected apps.
