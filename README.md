@@ -1,7 +1,7 @@
 > [!NOTE]
 > This repository is generated from `bettergroupinc/patricia-monorepo` at `plugins/patricia/`.
 > Automation syncs this public mirror.
-> Source commit: `49e28843bb1d7e5ba7bb4a0de830f59d273fa4c3`.
+> Source commit: `b21497795ffd41a29d444ab1817750ced4dab5d7`.
 > Open pull requests and issues in the monorepo.
 
 # `patricia` Claude Code plugin
